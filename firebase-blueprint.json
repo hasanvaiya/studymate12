@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "tier": { "type": "string", "enum": ["free", "gold", "platinum", "diamond"] },
+        "isPro": { "type": "boolean" },
+        "lastTrx": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "StudySession": {
+      "title": "Study Session",
+      "description": "Records of AI study assistance",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "inputText": { "type": "string" },
+        "response": { "type": "string" },
+        "type": { 
+          "type": "string", 
+          "enum": [
+            "summary", "explanation", "exam_prep", "math", "weakness", "prediction", 
+            "cheat_sheet", "important_lines", "confusion_solver", "compare", 
+            "only_matters", "crash_course", "breakdown"
+          ] 
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "inputText", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Public user profiles"
+    },
+    "users/{userId}/sessions/{sessionId}": {
+      "schema": "StudySession",
+      "description": "User's study history"
+    }
+  }
+}
